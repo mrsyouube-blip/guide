@@ -15,9 +15,12 @@
 <meta name="theme-color" content="#14223A">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314223A'/><path d='M12 9v14l11-7z' fill='%23FFC931'/></svg>">
 <link rel="preload" as="image" href="assets/take1.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/gabarito.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/fonts/figtree.woff2" crossorigin>
+<link rel="canonical" href="https://mrsyouube-blip.github.io/guide/">
 <style>
+@font-face{font-family:Figtree;src:url(assets/fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Gabarito;src:url(assets/fonts/gabarito.woff2) format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jbmono.woff2) format("woff2");font-weight:400 600;font-display:swap}
 :root{--ink:#14223A;--soft:#55617A;--line:#DDE3EC;--panel:#F2F5F9;--sun:#FFC931;--w:1120px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{color-scheme:light;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -76,26 +79,38 @@ section{padding:88px 0}
 .reels b{font:800 1.9rem/1 Gabarito;display:block;margin:14px 0 4px}
 .reels a:hover span{text-decoration:underline}
 
-/* one sheet */
+/* recipe */
 .sheet{background:var(--panel)}
-.sheet .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:52px;align-items:center}
-.sheet figure>img{border-radius:18px;width:100%}
-.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-.faces img{border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.recipe{display:grid;grid-template-columns:1.05fr 1.1fr .82fr;gap:34px;margin-top:40px;align-items:stretch}
+.recipe h3{margin-bottom:14px}
+.recipe img{border-radius:14px;width:100%}
+.put{display:grid;gap:12px;align-content:start}.put h3{margin-bottom:2px}
+.put figcaption{margin-top:6px}
+.paste{display:flex;flex-direction:column}
+.code{background:#0D182B;color:#AEBBD2;border-radius:14px;padding:22px;font:400 .88rem/1.6 "JetBrains Mono",Consolas,monospace;flex:1;display:flex;flex-direction:column;gap:12px}
+.code .hot{color:#fff;background:#22314F;margin:auto -10px 0;padding:14px;border-radius:10px}
+.paste .fine{margin-top:12px}
+.get img{aspect-ratio:9/16;object-fit:cover}
 figcaption{margin-top:12px;font-size:.93rem;color:var(--soft)}
-.sheet ul,.plan ul,.ask ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.plan ul,.ask ul{list-style:none;margin-top:22px;display:grid;gap:12px}
 li.t{padding-left:30px;position:relative}
 li.t::before{content:"";position:absolute;left:2px;top:.42em;width:14px;height:7px;border:solid var(--ink);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 
 /* inside */
 .pages{display:flex;gap:18px;margin:38px -24px 0;padding:0 24px 14px;overflow-x:auto;scroll-snap-type:x proximity}
 .pages figure{flex:0 0 min(285px,74vw);scroll-snap-align:center}
-.pages .pg{border:1px solid var(--line);border-radius:14px;overflow:hidden;height:430px}
+.pages .pg{display:block;width:100%;padding:0;background:#fff;cursor:zoom-in;border:1px solid var(--line);border-radius:14px;overflow:hidden;height:430px}
 .pages img{width:100%;height:100%;object-fit:cover;object-position:top}
 @media (min-width:901px){.pages{overflow:visible;margin-left:0;margin-right:0;padding:0}.pages figure{flex:1 1 0}.pages .pg{height:auto;aspect-ratio:3/4.6}}
 .inlist{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 40px;margin-top:40px}
 .inlist p{color:var(--soft);margin-top:4px;font-size:1rem}
 
+.pages .pg:hover{border-color:var(--ink)}
+dialog{margin:auto;border:0;border-radius:18px;padding:0;width:min(760px,94vw);max-height:92dvh;overflow:hidden;background:#fff}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(13,24,43,.78)}
+dialog>div{overflow:auto;padding:0 16px 16px}dialog img{width:100%}
+#shut{align-self:flex-end;margin:8px;min-height:44px;padding:0 18px;border:0;border-radius:11px;background:var(--panel);color:var(--ink);font:700 1rem Figtree;cursor:pointer}
 .mid{margin-top:40px}
 /* kit */
 .ask .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:52px;align-items:center}
@@ -109,6 +124,8 @@ li.t::before{content:"";position:absolute;left:2px;top:.42em;width:14px;height:7
 .plan .price{font:800 3.1rem/1 Gabarito;margin:14px 0 2px}
 .plan .btn{margin-top:28px;width:100%}
 .plan ul{flex:1;align-content:start}
+.need{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:.95rem;color:var(--soft)}.need b{color:var(--ink)}
+.plan .need+.btn{margin-top:20px}
 .plan .for{color:var(--soft);margin-top:6px}
 .under{margin-top:18px;text-align:center}
 
@@ -116,17 +133,25 @@ li.t::before{content:"";position:absolute;left:2px;top:.42em;width:14px;height:7
 .cost .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:52px;align-items:start}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;font-size:.9rem;color:var(--soft);padding-top:0}
-td:last-child,th:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
-td:last-child{font-weight:700}
+caption{text-align:left;font-weight:700;font-size:1.1rem;padding-bottom:16px}
+th{font-weight:600;font-size:.95rem;color:var(--soft);vertical-align:bottom}
+th[scope=row]{white-space:nowrap;color:var(--ink);font-size:1.05rem;vertical-align:middle}
+td{font:800 1.5rem/1.2 Gabarito;padding:18px 12px 18px 0}
+.how{border:0}.how summary{font-size:1rem}.how p{font-size:.95rem}
+.cost{background:var(--panel)}
 
 /* free */
-.free{background:var(--sun)}
-.free .grid{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
-.free p{margin-top:10px;max-width:38em}
-.free .btn{background:var(--ink);color:#fff}.free .btn:hover{background:#0B1424}
-.free section,.free{padding:56px 0}
+.free{background:var(--sun);padding:72px 0}
+.free .grid{display:grid;grid-template-columns:210px 1fr;gap:56px;align-items:center}
+.free img{border-radius:18px;width:100%;background:#fff}
+.free p{margin-top:10px;max-width:42em}.free .fine{color:var(--ink)}
+.free pre{margin-top:20px;background:#fff;border-radius:14px;padding:20px 22px;font:400 .88rem/1.65 "JetBrains Mono",Consolas,monospace;white-space:pre-wrap}
+mark{background:#FFE9A8;color:inherit;border-radius:4px;padding:1px 2px}
+.free .cta{margin:18px 0 12px}
+.free button.btn{background:var(--ink);color:#fff;border:0;font-family:inherit;cursor:pointer;min-width:200px}.free button.btn:hover{background:#0B1424}
 
+.end{background:var(--sun);padding:80px 0}.end .lead{color:var(--ink)}.end .cta{margin-bottom:0}
+.end .btn:not(.line){background:var(--ink);color:#fff}.end .btn:not(.line):hover{background:#0B1424}
 /* faq */
 .faq .grid{display:grid;grid-template-columns:1fr 1.7fr;gap:52px}
 details{border-bottom:1px solid var(--line)}
@@ -143,8 +168,10 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
 @media (max-width:900px){
   body{font-size:16.5px}
   section{padding:60px 0}
-  .hero,.sheet .grid,.ask .grid,.cost .grid,.faq .grid{grid-template-columns:minmax(0,1fr);gap:30px}
+  .hero,.recipe,.ask .grid,.cost .grid,.faq .grid{grid-template-columns:minmax(0,1fr);gap:30px}
   .hero{padding-top:14px;padding-bottom:52px;gap:30px}
+  .say{display:contents}.hero{gap:0}.hero h1{font-size:clamp(1.85rem,8.3vw,2.7rem)}
+  .hero h1{order:1}.sync{order:2;margin-top:18px}.hero .cta{order:3;margin:18px 0 0}.hero .lead{order:4;margin-top:20px}.hero .fine{order:5;margin-top:12px}
   .nav{height:58px;gap:20px}.nav .hide{display:none}
   .sync{grid-template-columns:minmax(0,44%) minmax(0,1fr)}
   .lines{padding:14px 12px 10px}
@@ -155,7 +182,9 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
   .plans,.inlist{grid-template-columns:1fr}
   .inlist{gap:20px}
   .plan{padding:26px 22px}
-  .free .grid{grid-template-columns:1fr}.free .btn,.mid .btn{width:100%}
+  .free{padding:52px 0}.free .grid{grid-template-columns:104px minmax(0,1fr);gap:0 18px}.free .grid>div{display:contents}.free img{height:132px;object-fit:cover;object-position:50% 8%}.free .grid>div>:not(h2){grid-column:1/-1}.free pre{font-size:.8rem;padding:16px}.mid .btn{width:100%}
+  .put{grid-template-columns:1fr 1fr}.put h3,.put .a{grid-column:1/-1}.get img{aspect-ratio:4/5;object-position:50% 20%}.code{padding:18px;font-size:.82rem}.code .hot{margin-top:4px}
+  .end{padding:60px 0}td{font-size:1.25rem}
   .cta .btn{width:100%}
   footer{padding-bottom:110px}
   .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:9px 16px calc(9px + env(safe-area-inset-bottom));align-items:center;gap:14px;transform:translateY(110%);transition:transform .25s;visibility:hidden}
@@ -178,12 +207,12 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
     <a class="hide" href="#faq">Questions</a>
   </header>
   <main id="main" class="wrap hero">
-    <div>
+    <div class="say">
       <h1>The real prompts behind our 783K‑view cartoon reel.</h1>
-      <p class="lead">Copy them word for word, or fill in the blanks with your own characters. Three 15‑second scenes, written so the face holds from shot to shot.</p>
+      <p class="lead">Copy them word for word, or put your own characters in. Three 15‑second scenes, written so the face holds from shot to shot.</p>
       <div class="cta">
         <a class="btn" href="https://wmfamily.gumroad.com/l/prompt-pack" data-product="prompt-pack">Get the Prompt Pack, $5.99</a>
-        <a class="btn line" href="https://wmfamily.gumroad.com/l/free-prompts" data-product="free-prompts">Try 3 prompts free</a>
+        <a class="btn line" href="#try">Try a prompt free</a>
       </div>
       <p class="fine">Pay once, download right away. The AI tools are separate: <a href="#cost">see what they cost</a>.</p>
     </div>
@@ -225,35 +254,58 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
 </section>
 
 <section class="sheet">
-  <div class="wrap grid">
-    <div>
-      <h2>Why the face doesn’t change</h2>
-      <p class="lead">Most people describe their character again for every clip, so they get a new person every time. We draw each one once and attach that picture to every scene.</p>
-      <ul>
-        <li class="t">One sheet per character: four angles, one outfit</li>
-        <li class="t">One empty picture per room</li>
-        <li class="t">One prompt makes 15 seconds with up to 9 shots, so the light and clothes carry over</li>
-      </ul>
-    </div>
-    <figure>
-      <img src="assets/mom_turn.webp" width="1200" height="509" loading="lazy" alt="Character sheet: the same cartoon mom from the front, three-quarter, side and back">
-      <div class="faces">
-        <img src="assets/r_foam.webp" loading="lazy" width="420" height="747" alt="Mom with toothpaste foam, glaring"><img src="assets/r_angry.webp" loading="lazy" width="420" height="747" alt="Mom furious, close-up"><img src="assets/r_shock.webp" loading="lazy" width="420" height="747" alt="Mom shocked"><img src="assets/r_smile.webp" loading="lazy" width="420" height="747" alt="Mom smiling">
+  <div class="wrap">
+    <h2>Why the face doesn’t change</h2>
+    <p class="lead">Describe a character again for every clip and you get a new person every time. We draw each one once, then attach that picture to every scene.</p>
+    <div class="recipe">
+      <div class="put">
+        <h3>Attach the pictures</h3>
+        <figure class="a"><img src="assets/mom_turn.webp" width="1200" height="509" loading="lazy" alt="Character sheet: the same cartoon mom from the front, three-quarter, side and back"><figcaption>@Image1, Mom</figcaption></figure>
+        <figure><img src="assets/dad_turn.webp" width="900" height="502" loading="lazy" alt="Character sheet: the same cartoon dad from four angles"><figcaption>@Image2, Dad</figcaption></figure>
+        <figure><img src="assets/kitchen.webp" width="900" height="502" loading="lazy" alt="The empty cartoon kitchen, nobody in it"><figcaption>@Image3, the empty kitchen</figcaption></figure>
       </div>
-      <figcaption>Top: the sheet we attached. Below: four moments from the finished reel.</figcaption>
-    </figure>
+      <div class="paste">
+        <h3>Paste the prompt</h3>
+        <div class="code"><p>@Image1 — the wife (Mom)…</p><p>@Image2 — the husband (Dad)…</p><p>@Image3 — the kitchen…</p><p>Exactly 1 woman and 1 man, nobody else.</p><p>Real scale:… she is 166 cm, he is 185 cm, her head reaches his chin.</p><p class="hot">[2.8s–4.6s]: Close two‑shot — Mom turns her head and glares at him sideways over her shoulder… the spoon pointed at his nose; Dad instantly raises both hands, mug still in the left one</p></div>
+        <p class="fine">A few lines from Take 1. One prompt like this makes 15 seconds with up to 9 shots.</p>
+      </div>
+      <figure class="get">
+        <h3>Get the scene</h3>
+        <img src="assets/r_spoon.webp" width="640" height="1138" loading="lazy" alt="Finished frame: Mom points a wooden spoon at Dad’s nose while he raises his hands">
+        <figcaption>From the finished reel</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
+
+<div class="free" id="try">
+  <div class="wrap grid">
+    <img src="assets/ella.webp" width="294" height="791" loading="lazy" alt="Ella, a cartoon girl with loose brown curls, a cat T-shirt and a pink skirt">
+    <div>
+      <h2>Try the first prompt now</h2>
+      <p>This is Ella, our first character. Copy the prompt, change what’s in [brackets], and paste it into the free Gemini app.</p>
+      <pre id="p1" tabindex="0" aria-label="Prompt 1, make one character">3D animated family-film character, full body, head to toe.
+<mark>[Ella]</mark>, a <mark>[4]</mark>-year-old girl, <mark>[99]</mark> cm tall.
+Hair: <mark>[big loose brown curls, a small pink clip]</mark>. Round face, <mark>[big brown eyes]</mark>.
+Outfit: <mark>[white T-shirt with a small cat print]</mark>, <mark>[pink tulle skirt]</mark>, <mark>[tan sandals]</mark>.
+Standing straight, facing the camera, arms relaxed, neutral expression.
+Plain light-grey studio background, soft even light.
+Exactly one person in the image. No props, no text.</pre>
+      <div class="cta"><button class="btn" id="copy" type="button">Copy this prompt</button><a class="btn line" href="https://wmfamily.gumroad.com/l/free-prompts" data-product="free-prompts">Get all 3 free prompts</a></div>
+      <p class="fine" id="copied" role="status">Prompt 2 locks the face from every angle. Prompt 3 tests it in 5 seconds of video, which needs a paid Higgsfield plan.</p>
+    </div>
+  </div>
+</div>
 
 <section id="inside">
   <div class="wrap">
     <h2>What’s in the Prompt Pack</h2>
-    <p class="lead">A PDF made for reading on your phone, a text file to copy from, and the finished reel to compare with.</p>
+    <p class="lead">A PDF made for reading on your phone, a text file to copy from, and the finished reel to compare with. Tap a page to read the top of it.</p>
     <div class="pages" tabindex="0" role="region" aria-label="Pages from the Prompt Pack">
-      <figure><div class="pg"><img src="assets/pk_take.webp" width="560" height="900" loading="lazy" alt="Pack page: Take 1, with five frames and the full prompt"></div><figcaption>The full prompt for each scene</figcaption></figure>
-      <figure><div class="pg"><img src="assets/pk_blank.webp" width="560" height="900" loading="lazy" alt="Pack page: the blank prompt with brackets to fill in"></div><figcaption>The blank one for your story</figcaption></figure>
-      <figure><div class="pg"><img src="assets/pk_moves.webp" width="560" height="900" loading="lazy" alt="Pack page: eight ways to get to the next shot"></div><figcaption>Eight ways to change shots</figcaption></figure>
-      <figure><div class="pg"><img src="assets/pk_fixes.webp" width="560" height="900" loading="lazy" alt="Pack page: what broke and the line that fixed it"></div><figcaption>What broke, and what fixed it</figcaption></figure>
+      <figure><button type="button" class="pg" data-big="assets/pk_take_big.webp"><img src="assets/pk_take.webp" width="560" height="900" loading="lazy" alt="Pack page: Take 1, with five frames and the full prompt"></button><figcaption>The full prompt for each scene</figcaption></figure>
+      <figure><button type="button" class="pg" data-big="assets/pk_blank_big.webp"><img src="assets/pk_blank.webp" width="560" height="900" loading="lazy" alt="Pack page: the blank prompt with brackets to fill in"></button><figcaption>The blank one for your story</figcaption></figure>
+      <figure><button type="button" class="pg" data-big="assets/pk_moves_big.webp"><img src="assets/pk_moves.webp" width="560" height="900" loading="lazy" alt="Pack page: eight ways to get to the next shot"></button><figcaption>Eight ways to change shots</figcaption></figure>
+      <figure><button type="button" class="pg" data-big="assets/pk_fixes_big.webp"><img src="assets/pk_fixes.webp" width="560" height="900" loading="lazy" alt="Pack page: what broke and the line that fixed it"></button><figcaption>What broke, and what fixed it</figcaption></figure>
     </div>
     <div class="inlist">
       <div><h3>Characters and rooms</h3><p>Draw a character, make the sheet, change the clothes without changing the face, build an empty room.</p></div>
@@ -284,8 +336,8 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
 
 <section id="price">
   <div class="wrap">
-    <h2>Pick one</h2>
-    <p class="lead">Happy to copy and paste? Take the Pack. Want Claude to help at every step? Take the Kit. It’s $4 more, and the Pack is inside.</p>
+    <h2>Which one is yours?</h2>
+    <p class="lead">Happy to copy and paste? Take the Pack. Want Claude to write and check with you? Take the Kit: $4 more, and the Pack is inside.</p>
     <div class="plans">
       <div class="plan">
         <h3>The Prompt Pack</h3><p class="for">You write and paste the prompts yourself.</p>
@@ -296,7 +348,8 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
           <li class="t">A text file with every prompt, ready to copy</li>
           <li class="t">The finished reel as a video file</li>
         </ul>
-        <a class="btn line" href="https://wmfamily.gumroad.com/l/prompt-pack" data-product="prompt-pack">Get the Prompt Pack</a>
+        <p class="need"><b>You’ll also need</b> a paid Higgsfield plan for the video.</p>
+        <a class="btn" href="https://wmfamily.gumroad.com/l/prompt-pack" data-product="prompt-pack">Get the Prompt Pack, $5.99</a>
       </div>
       <div class="plan main">
         <h3>The Autopilot Kit</h3><p class="for">Claude writes and checks, you approve.</p>
@@ -308,53 +361,56 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
           <li class="t">32 things to say to Claude, from first idea to final check</li>
           <li class="t">A second finished reel and the screen recording</li>
         </ul>
-        <a class="btn" href="https://wmfamily.gumroad.com/l/autopilot-kit" data-product="autopilot-kit">Get the Autopilot Kit</a>
+        <p class="need"><b>You’ll also need</b> a paid Higgsfield plan, a computer, and Claude (we recommend Pro).</p>
+        <a class="btn" href="https://wmfamily.gumroad.com/l/autopilot-kit" data-product="autopilot-kit">Get the Autopilot Kit, $9.99</a>
       </div>
     </div>
     <p class="fine under">Checkout is on Gumroad. You get the files right after you pay.</p>
   </div>
 </section>
 
-<section id="cost" class="cost" style="padding-top:0">
+<section id="cost" class="cost">
   <div class="wrap grid">
     <div>
       <h2>What the tools cost</h2>
-      <p class="lead">Our price doesn’t include them, so here it is up front. Video runs on credits in Higgsfield, which needs a paid plan.</p>
-      <p class="lead">The video in our 44‑second reel took 270 credits, including one scene that failed and had to be made again. You can draft a scene for 15.</p>
+      <p class="lead">Our price doesn’t include them. Video runs on credits in Higgsfield, which needs a paid plan.</p>
+      <p class="lead">Draft on the cheap model, then run the good one once. If a scene fails, add 15 or 67.5 credits for another try. It happened to us too: our 44‑second reel took 270 for video, and 67.5 of that was a scene we threw away.</p>
     </div>
     <div>
       <table>
-        <tr><th scope="col">What you make</th><th scope="col">Higgsfield credits</th></tr>
-        <tr><td>A picture: character, sheet or room</td><td>2</td></tr>
-        <tr><td>One 15‑second reel, cheapest model</td><td>about 30</td></tr>
-        <tr><td>One 15‑second reel, the model we used</td><td>about 100</td></tr>
-        <tr><td>A 45‑second reel, the model we used</td><td>about 240</td></tr>
+        <caption>Higgsfield credits for a whole reel</caption>
+        <tr><th scope="col">Length</th><th scope="col">Cheapest model</th><th scope="col">The one we used</th></tr>
+        <tr><th scope="row">15 seconds</th><td>about 30</td><td>about 100</td></tr>
+        <tr><th scope="row">45 seconds</th><td>about 65</td><td>about 240</td></tr>
       </table>
-      <p class="fine" style="margin-top:14px">Each total includes two characters, the rooms and a 5‑second face test, and assumes nothing fails. Based on quotes from 24 December 2026 at 720p (Seedance 2.0 Mini and Seedance 2.0); prices change, and Higgsfield shows the number before you press Generate. CapCut is free. For the Kit we recommend Claude Pro. ElevenLabs is free to test; commercial use needs a paid plan.</p>
+      <details class="how"><summary>How we counted</summary><p>Two characters with their sheets, one room per 15 seconds, a 5‑second face test and the scenes, if nothing fails. A picture is 2 credits. Quotes from 24 December 2026 at 720p: Seedance 2.0 Mini and Seedance 2.0. Prices change, and Higgsfield shows the number before you press Generate.</p><p>CapCut, for the edit, is free. ElevenLabs, for sound, is free to test and paid for commercial use.</p></details>
     </div>
   </div>
 </section>
-
-<div class="free">
-  <div class="wrap grid">
-    <div><h2>Not sure yet? Start with 3 free prompts.</h2>
-    <p>Make a character, lock the face, and see it move for 5 seconds. The first two prompts work in the free Gemini app; the video test needs a paid Higgsfield plan.</p></div>
-    <a class="btn" href="https://wmfamily.gumroad.com/l/free-prompts" data-product="free-prompts">Get them free</a>
-  </div>
-</div>
 
 <section id="faq" class="faq">
   <div class="wrap grid">
     <h2>Questions</h2>
     <div>
       <details open><summary>I’ve never made an AI video. Can I do this?</summary><p>Yes, if you can copy, paste and attach a picture. Start with one character and the 5‑second test. Expect to redo things; we still do.</p></details>
+      <details><summary>Can I do it all on my phone?</summary><p>You can read the Pack and copy the prompts on a phone. The Kit needs a computer, because it runs in the Claude desktop app.</p></details>
+      <details><summary>Does it work with other video tools?</summary><p>We made and tested it in Higgsfield. The scene prompts need a model that accepts several reference pictures at once, and we can’t promise the same result elsewhere. The pack also shows how to work one shot at a time, from a single picture.</p></details>
       <details><summary>Do I need Claude?</summary><p>Not for the Prompt Pack. You can paste the prompts straight into Higgsfield. The Autopilot Kit is built around Claude, and we recommend the Pro plan for it.</p></details>
       <details><summary>Can I use my own family?</summary><p>Yes. There’s a prompt that turns one clear photo into a cartoon character. Use only photos of people who said yes.</p></details>
       <details><summary>Can the characters talk?</summary><p>Yes. The reel above has no dialogue, but the pack covers voice sounds, and the Kit has a page on full sentences and lip‑sync.</p></details>
       <details><summary>Can I post the reels and earn from them?</summary><p>The reels you make are yours to post, for clients too. Each AI tool has its own terms for commercial use, so check those. Please don’t resell the pack itself.</p></details>
       <details><summary>Was the idea for that reel yours?</summary><p>The joke began as a live‑action clip by @realityglitchtvofficial, and we credited them in the caption. The characters, rooms, prompts and sound are ours.</p></details>
+      <details><summary>How do I get the files?</summary><p>Gumroad shows the download page right after you pay, and emails you the link. It’s one payment, not a subscription.</p></details>
       <details><summary>What if I get stuck?</summary><p>Send us a DM on Instagram, <a href="https://www.instagram.com/wigglemelon/" target="_blank" rel="noopener">@wigglemelon</a>, with a picture of what you see.</p></details>
     </div>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <div class="wrap">
+    <h2>Draw one character tonight.</h2>
+    <p class="lead">Tomorrow a room, then a 5‑second test, then your first scene. The pack takes you through it in that order.</p>
+    <div class="cta"><a class="btn" href="https://wmfamily.gumroad.com/l/prompt-pack" data-product="prompt-pack">Get the Prompt Pack, $5.99</a><a class="btn line" href="https://wmfamily.gumroad.com/l/autopilot-kit" data-product="autopilot-kit">Get the Autopilot Kit, $9.99</a></div>
   </div>
 </section>
 
@@ -363,6 +419,8 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
   <a href="https://www.instagram.com/wigglemelon/" target="_blank" rel="noopener">Instagram</a>
   <a href="https://bigkidsteps.com/free/?utm_source=instagram&amp;utm_medium=guide_footer">Here as a parent? Free coloring kit</a>
 </div></footer>
+
+<dialog id="big" aria-label="Page preview"><button type="button" id="shut" autofocus>Close</button><div><img alt="" width="1000" height="1148"></div></dialog>
 
 <div class="bar" id="bar"><span>The Prompt Pack<small>$5.99, one payment</small></span><a class="btn" href="https://wmfamily.gumroad.com/l/prompt-pack" data-product="prompt-pack">Get the Pack</a></div>
 
@@ -375,18 +433,28 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
   function face(){if(v.currentTime<1)v.currentTime=4}  // first look: the glare; after that it loops from the start
   v.readyState?face():v.addEventListener("loadedmetadata",face,{once:true});
   mark();
-  (function loop(){mark();requestAnimationFrame(loop)})();
+  (function loop(){if(!v.paused)mark();requestAnimationFrame(loop)})();v.onseeked=mark;
   s.onclick=function(){v.muted=!v.muted;if(v.paused&&!v.muted)v.play()};
   v.onvolumechange=function(){s.textContent=v.muted?'Unmute':'Mute'};
   p.onclick=function(){v.paused?v.play():v.pause()};
   v.onplay=v.onpause=function(){p.textContent=v.paused?'Play':'Pause'};
+  var c=document.getElementById('copy'),st=document.getElementById('copied'),pre=document.getElementById('p1');
+  c.onclick=function(){
+    function ok(){c.textContent='Copied';st.textContent='Copied. Paste it into Gemini and change what’s in [brackets].';setTimeout(function(){c.textContent='Copy this prompt'},2500)}
+    function pick(){var g=getSelection(),n=document.createRange();n.selectNodeContents(pre);g.removeAllRanges();g.addRange(n);
+      try{if(document.execCommand('copy'))return ok()}catch(e){}st.textContent='The prompt is selected. Press copy on your device.'}
+    navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(pre.textContent).then(ok,pick):pick()};
+  var d=document.getElementById('big'),im=d.querySelector('img');
+  document.querySelectorAll('.pg').forEach(function(b){b.onclick=function(){im.src=b.dataset.big;im.alt=b.querySelector('img').alt+', enlarged';d.showModal();d.querySelector('div').scrollTop=0}});
+  document.getElementById('shut').onclick=function(){d.close()};d.onclick=function(e){if(e.target===d)d.close()};
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}
   p.textContent=v.paused?'Play':'Pause';
   if('IntersectionObserver' in window){
     var bar=document.getElementById('bar'),seen={};
     var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting});
-      bar.classList.toggle('show',!seen.main&&!seen.price)});
-    io.observe(document.getElementById('main'));io.observe(document.getElementById('price'));
+      bar.classList.toggle('show',!seen.main&&!seen.price&&!seen.end)});
+    ['main','price','end'].forEach(function(i){io.observe(document.getElementById(i))});
+    var auto=false;new IntersectionObserver(function(e){if(!e[0].isIntersecting){if(!v.paused){auto=true;v.pause()}}else if(auto){auto=false;v.play()}}).observe(v);
   }
 })();
 </script>
