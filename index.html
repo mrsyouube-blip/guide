@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turn the story in your head into a cartoon | Wigglemelon</title>
-<meta name="description" content="Turn a family joke into an AI cartoon. Copy the real prompts behind our 783K-view reel or put your own characters in. First prompt free, full pack $5.99.">
-<meta property="og:title" content="Turn the story in your head into a cartoon">
-<meta property="og:description" content="The real prompts behind our 783K-view reel, and a blank version for your own characters. First prompt free.">
+<title>Imagine someone. Then watch them come alive | Wigglemelon</title>
+<meta name="description" content="Make a cat, a capybara or your own dad into a cartoon that keeps the same face in every scene. Copy the real prompts behind our reel that got 783K views in 5 days, or put your own characters in. First prompt free, full pack $5.99.">
+<meta property="og:title" content="Imagine someone. Then watch them come alive.">
+<meta property="og:description" content="The real prompts behind our reel that got 783K views in 5 days, and a blank version for your own characters. First prompt free.">
 <meta property="og:url" content="https://mrsyouube-blip.github.io/guide/">
 <meta property="og:image" content="https://mrsyouube-blip.github.io/guide/assets/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -77,7 +77,23 @@ section{padding:88px 0}
 .reels a{text-decoration:none;display:block}
 .reels img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
 .reels b{font:800 1.9rem/1 Gabarito;display:block;margin:14px 0 4px}
+.reels i{font-style:normal;line-height:1.3;font-weight:700;display:block;margin-bottom:6px}
 .reels a:hover span{text-decoration:underline}
+
+/* cast + dream */
+.cast{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-top:38px;align-items:stretch}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.faces img{width:100%;height:100%;object-fit:cover;aspect-ratio:7/8;border-radius:14px;background:#D9D9D9}
+.car{position:relative;display:block;border-radius:18px;overflow:hidden;min-height:300px;text-decoration:none}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.car span{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:#0D182B;color:#fff;font-weight:600;line-height:1.35}
+.car:hover span{text-decoration:underline}
+.dream{background:var(--ink);color:#fff}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:34px 64px;margin:38px 0 36px}
+.paths h3{font-size:1.6rem;color:var(--sun)}.paths p{margin-top:8px;color:#D5DDEB;font-size:1.08rem;max-width:30em}
+.dream .fine{color:#A9B6CC}
+#who img{aspect-ratio:5/6;object-fit:cover;object-position:50% 0}#who img+img{margin-top:12px}
+#who div:not([hidden]){aspect-ratio:5/6;border:2px dashed var(--ink);border-radius:18px;display:grid;place-items:center;text-align:center;padding:20px;font-weight:700;line-height:1.3}#who [hidden]{display:none}
 
 /* recipe */
 .sheet{background:var(--panel)}
@@ -184,10 +200,11 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
   .lines ol{justify-content:flex-start;gap:6px}
   .vbtns{left:8px;right:8px;bottom:8px}.vbtns button{padding:0 9px;font-size:.78rem}
   .reels{gap:10px}.reels img{border-radius:12px;aspect-ratio:3/4}.reels b{font-size:1.25rem;margin-top:10px}.reels span{font-size:.86rem;line-height:1.3;display:block}
+  .cast{grid-template-columns:minmax(0,1fr);gap:10px}.faces{gap:8px}.faces img{border-radius:10px}.car{aspect-ratio:1;min-height:0}.paths{grid-template-columns:1fr;gap:26px}
   .plans,.inlist{grid-template-columns:1fr}
   .inlist{gap:20px}
   .plan{padding:26px 22px}
-  .free{padding:52px 0}.free .grid{grid-template-columns:minmax(0,1fr);gap:0}.free figure{display:none}.free pre{font-size:.8rem;padding:16px}.ideas button{padding:0 15px;font-size:.95rem}.mid .btn{width:100%}
+  .free{padding:52px 0}.free .grid{grid-template-columns:minmax(0,1fr);gap:0}.free figure{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}#who img,#who div:not([hidden]){width:calc(50% - 5px)}#who img+img{margin-top:0}#who figcaption{flex:1 1 100%;margin:0}.free pre{font-size:.8rem;padding:16px}.ideas button{padding:0 15px;font-size:.95rem}.mid .btn{width:100%}
   .put{grid-template-columns:1fr 1fr}.put h3,.put .a{grid-column:1/-1}.get img{aspect-ratio:4/5;object-position:50% 20%}.code{padding:18px;font-size:.82rem}.code .hot{margin-top:4px}
   .end{padding:60px 0}td{font-size:1.25rem}
   .cta .btn{width:100%}
@@ -213,8 +230,8 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
   </header>
   <main id="main" class="wrap hero">
     <div class="say">
-      <h1>Turn the story in your head into a cartoon.</h1>
-      <p class="lead">Start with one family joke. We give you the real prompts behind our 783K‑view reel, and a blank version for your own characters.</p>
+      <h1>Imagine someone. Then watch them come alive.</h1>
+      <p class="lead">A cat who can’t drive. A capybara with an office job. Your dad, as a cartoon. Draw them once and they keep the same face in every scene. Our cartoon couple passed a million views in 5 days, and these are the prompts we used.</p>
       <div class="cta">
         <a class="btn" href="https://wmfamily.gumroad.com/l/prompt-pack" data-product="prompt-pack">Get the Prompt Pack, $5.99</a>
         <a class="btn line" href="#try">Try a prompt free</a>
@@ -247,18 +264,42 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
 
 <section>
   <div class="wrap">
-    <h2>Made for our own page first</h2>
-    <p class="lead">Three of our most‑watched reels, all built from character sheets like the ones in the pack. Tap one to watch it on Instagram.</p>
-    <div class="reels">
-      <a href="https://www.instagram.com/reel/DhIY9DmttBV/" target="_blank" rel="noopener"><img src="assets/p_wife.webp" width="480" height="853" loading="lazy" alt="Cartoon mom smiling with her eyes closed, dad behind her"><b>783,799</b><span>Why does every wife secretly miss this? This is the one you get.</span></a>
-      <a href="https://www.instagram.com/reel/DgSUWJtBBEG/" target="_blank" rel="noopener"><img src="assets/p_snack.webp" width="480" height="853" loading="lazy" alt="Cartoon mom singing with headphones on while dad pours snacks"><b>90,288</b><span>She sings. He just wants a snack.</span></a>
-      <a href="https://www.instagram.com/reel/DgFcQFxjrsZ/" target="_blank" rel="noopener"><img src="assets/p_belly.webp" width="480" height="853" loading="lazy" alt="Cartoon pregnant mom and dad in the kitchen"><b>50,658</b><span>A kiss for the belly, every time.</span></a>
+    <h2>One face. Any life you give it.</h2>
+    <p class="lead">Meet Ginger, Shadow and Pip. New clothes, new trouble, and you still know who’s who. Yours could be a monkey, a robot, or the neighbor’s cat.</p>
+    <div class="cast">
+      <div class="faces"><img src="assets/c1.webp" width="440" height="497" loading="lazy" alt="Ginger the cat sitting in a cardboard box"><img src="assets/c2.webp" width="440" height="497" loading="lazy" alt="The same cat holding a steering wheel, worried"><img src="assets/c3.webp" width="440" height="497" loading="lazy" alt="The same cat in a yellow raincoat"><img src="assets/c4.webp" width="440" height="497" loading="lazy" alt="The same cat in blue star pajamas"><img src="assets/c5.webp" width="440" height="497" loading="lazy" alt="Shadow the black cat looking at a phone"><img src="assets/c6.webp" width="440" height="497" loading="lazy" alt="The same black cat in a red flower shirt and sunglasses"><img src="assets/c7.webp" width="440" height="497" loading="lazy" alt="Pip the puppy running"><img src="assets/c8.webp" width="440" height="497" loading="lazy" alt="The same puppy sitting"></div>
+      <a class="car" href="https://www.instagram.com/reel/Dfw16iOH4rC/" target="_blank" rel="noopener"><img src="assets/car.webp" width="720" height="900" loading="lazy" alt="Ginger driving and Shadow beside him in a finished reel, police lights behind them"><span>The same two cats, in a finished reel. Tap to watch.</span></a>
     </div>
-    <p class="fine" style="margin-top:22px">Instagram views on 24 December 2026. Most of our reels get far fewer. The prompts give you the look; nobody can promise you the views.</p>
   </div>
 </section>
 
 <section class="sheet">
+  <div class="wrap">
+    <h2>Then someone sends it to a friend</h2>
+    <p class="lead">That’s how it went for us. One joke, one kitchen, two characters. Five days later it had passed a million views on Instagram and Facebook together, with more than 8,500 shares on Instagram. Tap a reel to watch it.</p>
+    <div class="reels">
+      <a href="https://www.instagram.com/reel/DhIY9DmttBV/" target="_blank" rel="noopener"><img src="assets/p_wife.webp" width="480" height="853" loading="lazy" alt="Cartoon mom smiling with her eyes closed, dad behind her"><b>788,192</b><i>in 5 days</i><span>Why does every wife secretly miss this? This is the one you get.</span></a>
+      <a href="https://www.instagram.com/reel/DgSUWJtBBEG/" target="_blank" rel="noopener"><img src="assets/p_snack.webp" width="480" height="853" loading="lazy" alt="Cartoon mom singing with headphones on while dad pours snacks"><b>90,294</b><i>in 26 days</i><span>She sings. He just wants a snack.</span></a>
+      <a href="https://www.instagram.com/reel/DgFcQFxjrsZ/" target="_blank" rel="noopener"><img src="assets/p_belly.webp" width="480" height="853" loading="lazy" alt="Cartoon pregnant mom and dad in the kitchen"><b>50,661</b><i>in 31 days</i><span>A kiss for the belly, every time.</span></a>
+    </div>
+    <p class="fine" style="margin-top:22px">The numbers under the pictures are Instagram views (the first reel had 278,833 more on Facebook), counted from the day each reel went up to 24 December 2026. Most of our reels get far fewer.</p>
+  </div>
+</section>
+
+<section class="dream">
+  <div class="wrap">
+    <h2>Where would yours go?</h2>
+    <div class="paths">
+      <div><h3>A page of its own</h3><p>A small world people come back to, because they already know who lives there.</p></div>
+      <div><h3>Work for other people</h3><p>The bakery down the street could use a croissant with opinions. You make the reel, you set your price.</p></div>
+      <div><h3>Off the screen</h3><p>A sticker, a mug, a bedtime book. Once people love a face, it can turn up anywhere.</p></div>
+      <div><h3>One person’s birthday</h3><p>Grandpa’s best story, with Grandpa in it. Some cartoons only need one viewer.</p></div>
+    </div>
+    <p class="fine">Where it goes is up to you and a bit of luck. We can’t promise views or income.</p>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
     <h2>Why the face doesn’t change</h2>
     <p class="lead">Describe a character again for every clip and you get a new person every time. We draw each one once, then attach that picture to every scene.</p>
@@ -288,21 +329,23 @@ footer p{flex:1 1 320px}footer a{color:#fff;display:inline-block;padding:11px 0}
     <h2>What would you make first?</h2>
     <p>If you can picture it, you can give it a face. Pick someone and watch the prompt change.</p>
     <div class="ideas" role="group" aria-label="Pick a character">
-      <button type="button" aria-pressed="true" data-v="Ella|4|girl|99|big loose brown curls, a small pink clip|big brown eyes|white T-shirt with a small cat print|pink tulle skirt|tan sandals">The kid who runs the house</button>
-      <button type="button" aria-pressed="false" data-v="Joe|72|man|172|thin white hair, a big white moustache|kind blue eyes behind round glasses|green knitted cardigan|brown corduroy trousers|old leather shoes">Grandpa and his best story</button>
-      <button type="button" aria-pressed="false" data-v="Nova|8|girl|128|two short black braids|big dark brown eyes|orange space suit with a star patch|orange space suit trousers|white moon boots">The first kid on Mars</button>
-      <button type="button" aria-pressed="false" data-v="Max|35|man|180|messy red hair, a short red beard|tired green eyes|blue pyjama top with a towel cape|striped pyjama trousers|odd socks">Super Dad, no sleep</button>
+      <button type="button" aria-pressed="true" data-k="a" data-i="gary" data-v="Gary|capybara|90|short sandy brown fur, tiny round ears|sleepy dark eyes|white shirt with rolled sleeves, a loose blue tie">A capybara with an office job</button>
+      <button type="button" aria-pressed="false" data-k="a" data-i="ginger" data-v="Ginger|calico cat|55|orange, white and brown patches, an orange tuft on top|huge amber eyes|yellow raincoat, hood down">A cat who’s had enough</button>
+      <button type="button" aria-pressed="false" data-k="a" data-i="coco" data-v="Coco|little brown monkey|80|soft brown fur, a cream face|bright hazel eyes|green apron with a coffee stain, a pencil behind one ear">A monkey who runs a café</button>
+      <button type="button" aria-pressed="false" data-k="p" data-i="ella" data-v="Ella|4|girl|99|big loose brown curls, a small pink clip|big brown eyes|white T-shirt with a small cat print|pink tulle skirt|tan sandals">The kid who runs the house</button>
+      <button type="button" aria-pressed="false" data-k="p" data-i="" data-v="Joe|72|man|172|thin white hair, a big white moustache|kind blue eyes behind round glasses|green knitted cardigan|brown corduroy trousers|old leather shoes">Grandpa and his best story</button>
     </div>
     <div class="grid">
-      <figure><img src="assets/ella.webp" width="294" height="791" loading="lazy" alt="Ella, a cartoon girl with loose brown curls, a cat T-shirt and a pink skirt"><figcaption>This is Ella</figcaption></figure>
+      <figure id="who"><img src="assets/gary.webp" width="480" height="589" loading="lazy" alt="Gary, a cartoon capybara in a shirt and tie"><img src="assets/gary_desk.webp" width="480" height="589" loading="lazy" alt="The same capybara at an office desk, resting his head on his paw"><div hidden>Nobody has met this one yet.</div><figcaption>Gary from this prompt. Then the same Gary at work, one sentence later.</figcaption></figure>
       <div>
         <pre id="p1" tabindex="0" aria-label="Prompt 1, make one character">3D animated family-film character, full body, head to toe.
-<mark>[Ella]</mark>, a <mark>[4]</mark>-year-old girl, <mark>[99]</mark> cm tall.
-Hair: <mark>[big loose brown curls, a small pink clip]</mark>. Round face, <mark>[big brown eyes]</mark>.
-Outfit: <mark>[white T-shirt with a small cat print]</mark>, <mark>[pink tulle skirt]</mark>, <mark>[tan sandals]</mark>.
+Cartoon proportions: big head, small body, large expressive eyes, soft rounded shapes.
+<mark>[Gary]</mark>, a <mark>[capybara]</mark>, <mark>[90]</mark> cm tall, standing on two legs.
+Fur: <mark>[short sandy brown fur, tiny round ears]</mark>. Round face, <mark>[sleepy dark eyes]</mark>.
+Wearing: <mark>[white shirt with rolled sleeves, a loose blue tie]</mark>.
 Standing straight, facing the camera, arms relaxed, neutral expression.
 Plain light-grey studio background, soft even light.
-Exactly one person in the image. No props, no text.</pre>
+Exactly one character in the image. No props, no text.</pre>
         <div class="cta"><button class="btn" id="copy" type="button">Copy this prompt</button><a class="btn line" href="https://wmfamily.gumroad.com/l/free-prompts" data-product="free-prompts">Get all 3 free prompts</a></div>
         <p class="fine" id="copied" role="status">Paste it into the free Gemini app. Anything in [brackets] is yours to change. Video comes later and needs a paid Higgsfield plan.</p>
       </div>
@@ -417,6 +460,7 @@ Exactly one person in the image. No props, no text.</pre>
       <details><summary>Can I do it all on my phone?</summary><p>You can read the Pack and copy the prompts on a phone. The Kit needs a computer, because it runs in the Claude desktop app.</p></details>
       <details><summary>Does it work with other video tools?</summary><p>We made and tested it in Higgsfield. The scene prompts need a model that accepts several reference pictures at once, and we can’t promise the same result elsewhere. The pack also shows how to work one shot at a time, from a single picture.</p></details>
       <details><summary>Do I need Claude?</summary><p>Not for the Prompt Pack. You can paste the prompts straight into Higgsfield. The Autopilot Kit is built around Claude, and we recommend the Pro plan for it.</p></details>
+      <details><summary>Can I make an animal, or something made up?</summary><p>Yes. Our own cast has a dog and two cats. Describe the fur or the surface where the prompt asks for hair, and keep the rest. The scenes in the pack star our cartoon couple, so you put your own character in their place.</p></details>
       <details><summary>Can I use my own family?</summary><p>Yes. There’s a prompt that turns one clear photo into a cartoon character. Use only photos of people who said yes.</p></details>
       <details><summary>Can the characters talk?</summary><p>Yes. The reel above has no dialogue, but the pack covers voice sounds, and the Kit has a page on full sentences and lip‑sync.</p></details>
       <details><summary>Can I post the reels and earn from them?</summary><p>The reels you make are yours to post, for clients too. Each AI tool has its own terms for commercial use, so check those. Please don’t resell the pack itself.</p></details>
@@ -429,8 +473,8 @@ Exactly one person in the image. No props, no text.</pre>
 
 <section class="end" id="end">
   <div class="wrap">
-    <h2>Give that story a face tonight.</h2>
-    <p class="lead">Start with one character. Then a room, a 5‑second test, and your first scene. The pack takes you through it in that order.</p>
+    <h2>Somebody in your head is waiting.</h2>
+    <p class="lead">Give them a face tonight. Then a room, a 5‑second test, and your first scene. The pack takes you through it in that order.</p>
     <div class="cta"><a class="btn" href="https://wmfamily.gumroad.com/l/prompt-pack" data-product="prompt-pack">Get the Prompt Pack, $5.99</a><a class="btn line" href="https://wmfamily.gumroad.com/l/autopilot-kit" data-product="autopilot-kit">Get the Autopilot Kit, $9.99</a></div>
   </div>
 </section>
@@ -459,10 +503,13 @@ Exactly one person in the image. No props, no text.</pre>
   v.onvolumechange=function(){s.textContent=v.muted?'Unmute':'Mute'};
   p.onclick=function(){v.paused?v.play():v.pause()};
   v.onplay=v.onpause=function(){p.textContent=v.paused?'Play':'Pause'};
-  var ks=document.querySelectorAll('.ideas button'),mk=document.querySelectorAll('#p1 mark'),wd=/-year-old \w+,/;
-  ks.forEach(function(b){b.onclick=function(){var a=b.dataset.v.split('|'),g=a.splice(2,1)[0];
-    ks.forEach(function(x){x.setAttribute('aria-pressed',x===b)});mk.forEach(function(m,i){m.textContent='['+a[i]+']'});
-    var t=mk[1].nextSibling;t.textContent=t.textContent.replace(wd,'-year-old '+g+',')}});
+  var ks=document.querySelectorAll('.ideas button'),box=document.getElementById('p1'),who=document.getElementById('who'),TP={a:"3D animated family-film character, full body, head to toe.\nCartoon proportions: big head, small body, large expressive eyes, soft rounded shapes.\n<mark>[{0}]</mark>, a <mark>[{1}]</mark>, <mark>[{2}]</mark> cm tall, standing on two legs.\nFur: <mark>[{3}]</mark>. Round face, <mark>[{4}]</mark>.\nWearing: <mark>[{5}]</mark>.\nStanding straight, facing the camera, arms relaxed, neutral expression.\nPlain light-grey studio background, soft even light.\nExactly one character in the image. No props, no text.",p:"3D animated family-film character, full body, head to toe.\n<mark>[{0}]</mark>, a <mark>[{1}]</mark>-year-old {2}, <mark>[{3}]</mark> cm tall.\nHair: <mark>[{4}]</mark>. Round face, <mark>[{5}]</mark>.\nOutfit: <mark>[{6}]</mark>, <mark>[{7}]</mark>, <mark>[{8}]</mark>.\nStanding straight, facing the camera, arms relaxed, neutral expression.\nPlain light-grey studio background, soft even light.\nExactly one person in the image. No props, no text."};
+  ks.forEach(function(b){b.onclick=function(){var a=b.dataset.v.split('|'),im=who.querySelector('img'),pic=b.dataset.i,g=pic==='gary';
+    ks.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    box.innerHTML=TP[b.dataset.k].replace(/\{(\d)\}/g,function(_,i){return a[i]});
+    im.hidden=!pic;who.querySelector('div').hidden=!!pic;if(pic){im.src='assets/'+pic+'.webp';im.alt=a[0]+', a cartoon character'}
+    im.nextElementSibling.hidden=!g;
+    who.querySelector('figcaption').textContent=g?'Gary from this prompt. Then the same Gary at work, one sentence later.':pic==='coco'?'Coco, from this prompt':pic?a[0]+', from our own cast':a[0]+' is waiting for you'}});
   var c=document.getElementById('copy'),st=document.getElementById('copied'),pre=document.getElementById('p1');
   c.onclick=function(){
     function ok(){c.textContent='Copied';st.textContent='Copied. Paste it into Gemini and change what’s in [brackets].';setTimeout(function(){c.textContent='Copy this prompt'},2500)}
